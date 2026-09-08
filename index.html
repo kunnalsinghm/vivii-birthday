@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown to Viviii's Special Day</title>
+<meta name="description" content="A private countdown to a birthday that matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-decor" aria-hidden="true">
+    <span class="petal petal-1">♡</span>
+    <span class="petal petal-2">✦</span>
+    <span class="petal petal-3">♡</span>
+    <span class="petal petal-4">✦</span>
+    <span class="petal petal-5">♡</span>
+  </div>
+
+  <main class="page">
+
+    <header class="hero">
+      <p class="hero__mark" aria-hidden="true">✦</p>
+      <h1 class="hero__title">
+        Counting down to
+        <span class="hero__name">Viviii's</span>
+        special day <span aria-hidden="true">🎂</span>
+      </h1>
+      <p class="hero__subtitle">A special day, a special you, and a lifetime of us <span aria-hidden="true">♡</span></p>
+    </header>
+
+    <section class="countdown" aria-label="Countdown to the special day">
+      <div class="countdown__card">
+        <span class="countdown__value" id="cd-days">00</span>
+        <span class="countdown__label">Days</span>
+      </div>
+      <div class="countdown__card">
+        <span class="countdown__value" id="cd-hours">00</span>
+        <span class="countdown__label">Hours</span>
+      </div>
+      <div class="countdown__card">
+        <span class="countdown__value" id="cd-minutes">00</span>
+        <span class="countdown__label">Minutes</span>
+      </div>
+      <div class="countdown__card">
+        <span class="countdown__value" id="cd-seconds">00</span>
+        <span class="countdown__label">Seconds</span>
+      </div>
+    </section>
+
+    <section class="teaser" id="teaser">
+      <p class="teaser__line1">A special celebration awaits you, my love <span aria-hidden="true">✦</span></p>
+      <p class="teaser__line2">Something magical is about to unfold... <span aria-hidden="true">♡</span></p>
+    </section>
+
+    <nav class="actions" aria-label="Surprises">
+      <button class="action-btn" id="btn-message" type="button" aria-haspopup="dialog">
+        <span class="action-btn__icon" aria-hidden="true">💌</span>
+        <span>Message</span>
+      </button>
+      <button class="action-btn" id="btn-photo" type="button" aria-haspopup="dialog">
+        <span class="action-btn__icon" aria-hidden="true">📷</span>
+        <span>Our Pic</span>
+      </button>
+      <button class="action-btn" id="btn-song" type="button" aria-pressed="false">
+        <span class="action-btn__icon" id="song-icon" aria-hidden="true">🎵</span>
+        <span id="song-label">Our Song</span>
+      </button>
+    </nav>
+
+    <footer class="page-footer">
+      <p>made with <span aria-hidden="true">♡</span> for you</p>
+    </footer>
+
+  </main>
+
+  <!-- Message Modal -->
+  <div class="modal-overlay" id="modal-message" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="message-title">
+      <button class="modal__close" type="button" data-close-modal aria-label="Close message">&times;</button>
+      <p class="modal__eyebrow">for you</p>
+      <h2 class="modal__title" id="message-title">Happy Birthday, Viviii <span aria-hidden="true">♡</span></h2>
+      <div class="modal__body" id="message-body">
+        <p>My Viviii,</p>
+        <p>Every year I get to celebrate you feels like a gift to me, not the other way around. You make ordinary days softer and hard days easier, just by being in them with me.</p>
+        <p>Today the countdown finally hits zero — and I hope this whole year ahead is just as kind to you as you are to everyone around you.</p>
+        <p>I love you more than this little website could ever say. Happy birthday. <span aria-hidden="true">♡</span></p>
+      </div>
+      <p class="modal__signature">— always yours</p>
+    </div>
+  </div>
+
+  <!-- Photo Modal -->
+  <div class="modal-overlay" id="modal-photo" hidden>
+    <div class="modal modal--photo" role="dialog" aria-modal="true" aria-labelledby="photo-title">
+      <button class="modal__close" type="button" data-close-modal aria-label="Close photo">&times;</button>
+      <p class="modal__eyebrow">our pic</p>
+      <h2 class="modal__title" id="photo-title">One of my favorites</h2>
+      <div class="modal__photo-frame">
+        <img src="assets/photo.jpg" alt="A favorite photo of us" id="our-photo">
+      </div>
+      <p class="modal__caption">Replace <code>assets/photo.jpg</code> with your own picture — see the README.</p>
+    </div>
+  </div>
+
+  <audio id="our-song" src="assets/song.wav" preload="none" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

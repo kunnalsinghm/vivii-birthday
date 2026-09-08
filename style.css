@@ -1,0 +1,357 @@
+/* ---------------------------------------------------
+   Tokens
+--------------------------------------------------- */
+:root {
+  --bg: #fdedf1;
+  --bg-2: #fce3ea;
+  --ink: #2b1f2c;
+  --ink-soft: #6c5b6d;
+  --pink: #e0447c;
+  --pink-deep: #c22e63;
+  --pink-soft: #f7c7d6;
+  --gold: #e8a33d;
+  --card-bg: #ffffff;
+  --shadow-card: 0 14px 34px rgba(196, 60, 116, 0.14);
+  --shadow-btn: 0 10px 26px rgba(199, 43, 99, 0.35);
+  --radius-card: 22px;
+  --radius-btn: 999px;
+  --font-display: "Caveat", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.9), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(255, 214, 228, 0.8), transparent 45%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .petal { animation: drift 14s ease-in-out infinite; }
+}
+
+/* ---------------------------------------------------
+   Background decor
+--------------------------------------------------- */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal {
+  position: absolute;
+  color: var(--pink-soft);
+  font-size: 1.6rem;
+  opacity: 0.8;
+}
+.petal-1 { top: 8%;  left: 6%;  font-size: 1.4rem; animation-delay: 0s; }
+.petal-2 { top: 14%; right: 8%; font-size: 1.1rem; animation-delay: 2s; color: var(--gold); opacity: 0.6; }
+.petal-3 { bottom: 20%; left: 4%; font-size: 1.8rem; animation-delay: 4s; }
+.petal-4 { bottom: 32%; right: 6%; font-size: 1rem; animation-delay: 1s; color: var(--pink); opacity: 0.5;}
+.petal-5 { top: 46%; left: 2%; font-size: 1.2rem; animation-delay: 3s; }
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* ---------------------------------------------------
+   Layout
+--------------------------------------------------- */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 5rem) 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ---------------------------------------------------
+   Hero
+--------------------------------------------------- */
+.hero__mark {
+  margin: 0 0 0.5rem;
+  color: var(--pink);
+  font-size: 1.1rem;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.6rem, 7vw, 4.2rem);
+  line-height: 1.08;
+  margin: 0 0 1.1rem;
+  color: var(--ink);
+}
+
+.hero__name {
+  color: var(--pink);
+}
+
+.hero__subtitle {
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  color: var(--ink-soft);
+  margin: 0 0 clamp(2rem, 5vw, 3rem);
+  max-width: 40ch;
+}
+
+/* ---------------------------------------------------
+   Countdown
+--------------------------------------------------- */
+.countdown {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.7rem, 2vw, 1.25rem);
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.countdown__card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1rem, 3vw, 1.6rem) 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.countdown__value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 6.5vw, 3.2rem);
+  color: var(--pink-deep);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__label {
+  font-size: clamp(0.62rem, 1.6vw, 0.78rem);
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}
+
+/* ---------------------------------------------------
+   Teaser
+--------------------------------------------------- */
+.teaser__line1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 3.6vw, 1.9rem);
+  color: var(--pink-deep);
+  margin: 0 0 0.35rem;
+}
+
+.teaser__line2 {
+  font-size: clamp(0.9rem, 2.2vw, 1rem);
+  color: var(--ink-soft);
+  margin: 0 0 clamp(2rem, 5vw, 2.6rem);
+}
+
+/* ---------------------------------------------------
+   Actions
+--------------------------------------------------- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(0.7rem, 2vw, 1rem);
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius-btn);
+  background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+  color: #fff;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.98rem;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(199, 43, 99, 0.42);
+}
+
+.action-btn:active {
+  transform: translateY(0);
+}
+
+.action-btn:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.action-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--pink-deep) 0%, #8f1f49 100%);
+}
+
+.action-btn__icon {
+  font-size: 1.05rem;
+}
+
+/* ---------------------------------------------------
+   Footer
+--------------------------------------------------- */
+.page-footer {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+/* ---------------------------------------------------
+   Modals
+--------------------------------------------------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 31, 44, 0.45);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 50;
+}
+
+.modal-overlay[hidden] { display: none; }
+
+.modal {
+  position: relative;
+  background: #fffdfd;
+  border-radius: 26px;
+  max-width: 460px;
+  width: 100%;
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: clamp(1.75rem, 5vw, 2.5rem);
+  text-align: left;
+  box-shadow: 0 30px 60px rgba(43, 31, 44, 0.3);
+  animation: pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 50%;
+}
+
+.modal__close:hover { color: var(--pink-deep); }
+.modal__close:focus-visible { outline: 2px solid var(--pink); }
+
+.modal__eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5vw, 2.1rem);
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+.modal__body p {
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.modal__signature {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--pink-deep);
+}
+
+.modal--photo { text-align: center; }
+
+.modal__photo-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  box-shadow: 0 12px 30px rgba(43, 31, 44, 0.18);
+}
+
+.modal__photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+  object-fit: cover;
+}
+
+.modal__caption {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.modal__caption code {
+  background: var(--bg-2);
+  padding: 0.1rem 0.35rem;
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------
+   Small screens
+--------------------------------------------------- */
+@media (max-width: 420px) {
+  .countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .action-btn {
+    justify-content: center;
+  }
+}
