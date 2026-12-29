@@ -111,3 +111,18 @@ dialog .gallery img{width:100%;aspect-ratio:3/4;object-fit:cover;cursor:pointer}
 .videos video{display:block;width:100%;max-height:60vh;margin-bottom:.6em;border-radius:.6em;background:#000}
 #viewer{width:max-content;max-width:94vw}
 dialog#viewer img{max-height:74vh;max-width:100%}
+
+/* envelope and little-things list */
+#sealed{padding:1em;background:linear-gradient(160deg,#0000 49.6%,#e9a8ca 50%) left/50% 70% no-repeat,linear-gradient(200deg,#0000 49.6%,#e9a8ca 50%) right/50% 70% no-repeat,#f4c3dc;border-radius:.6em}
+.seal{display:block;margin:1.5em auto;width:3em;height:3em;border-radius:50%;background:#c4266f;color:#fff;font-size:1.5em;box-shadow:0 .2em .6em #3a0f3566}
+.unfold{animation:unfold .6s ease-out}
+@keyframes unfold{from{opacity:0;transform:translateY(1em) scaleY(.6)}}
+.go{background:#3a0f35;color:#fff;border-radius:2em;padding:.4em 1.2em}
+.listbtn{display:block;margin:20px auto 0;background:#3a0f35;color:#fff;border-radius:30px;padding:12px 24px;font-weight:700}
+summary{cursor:pointer;font-weight:700;padding:.4em 0}
+#chapters label{display:flex;gap:.6em;align-items:baseline;padding:.2em 0}
+#chapters input:checked+span{text-decoration:line-through;opacity:.6}
+.new{display:flex;gap:.5em;margin-top:1em}
+.new input{flex:1;min-width:0;font:inherit;padding:.4em .8em;border:1px solid #c4266f;border-radius:2em}
+@media(min-width:901px){.listbtn{position:absolute;left:81%;top:91%;margin:0;font-size:.9cqw;padding:.6cqw 1.2cqw;border-radius:3cqw}}
+@media(prefers-reduced-motion:reduce){.unfold{animation:none}}

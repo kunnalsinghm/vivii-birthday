@@ -99,3 +99,9 @@ document.querySelectorAll('.gallery img').forEach(i => i.addEventListener('click
   v.querySelector('img').src = i.src;
   v.showModal();
 }));
+
+// envelope: sealed, then cover note, then the letter
+const show = id => ['sealed', 'cover', 'full'].forEach(x => document.getElementById(x).hidden = x !== id);
+document.querySelector('.seal').onclick = () => show('cover');
+document.querySelector('#cover .go').onclick = () => { show('full'); document.getElementById('letter').scrollTop = 0; };
+document.getElementById('letter').addEventListener('close', () => show('sealed'));
