@@ -53,6 +53,7 @@ function draw(ms) {
   const W = innerWidth, H = innerHeight, d = devicePixelRatio || 1;
   if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = W * d; cv.height = H * d; }
   g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+  const z = Math.max(.7, Math.min(W / 1900, H / 900)); // effect size follows the screen
   if (!still) {
     const b = document.body.getBoundingClientRect(), k = b.width / 1672;
     if (W > 900) { // glow on the big heart, sun and lantern
@@ -61,15 +62,19 @@ function draw(ms) {
       glow(b.left + 1482 * k, b.top + 492 * k, 55 * k, .3 + .1 * Math.sin(t * 7) * Math.sin(t * 3));
     }
     g.fillStyle = 'rgba(255,240,250,.35)';
+    g.save(); g.beginPath();
+    if (W > 900) { g.rect(b.left + 780 * k, b.top + 80 * k, W, 180 * k); g.rect(0, 0, b.left, H * .5); } else g.rect(0, 0, W, H);
+    g.clip();
     for (const [x, y, s] of clouds) {
-      const cx = ((x + t * s) % 1.2 - .1) * W, cy = y * H, u = Math.max(8, W / 130);
+      const cx = ((x + t * s) % 1.2 - .1) * W, cy = W > 900 ? b.top + (90 + y * 220) * k : y * H, u = Math.max(8, W / 160);
       for (const [i, j, w] of [[1, 0, 3], [0, 1, 6], [2, 2, 3]]) g.fillRect(cx + i * u, cy + j * u, w * u, u);
     }
-    for (const p of dust) glow(((p.x + Math.sin(t * .4 + p.p) * .015) % 1) * W, ((p.y - t * p.s) % 1 + 1) % 1 * H, p.r * 4, .5 + .4 * Math.sin(t * 2 + p.p));
+    g.restore();
+    for (const p of dust) glow(((p.x + Math.sin(t * .4 + p.p) * .015) % 1) * W, ((p.y - t * p.s) % 1 + 1) % 1 * H, p.r * 4 * z, .5 + .4 * Math.sin(t * 2 + p.p));
     for (const f of flies) {
       const x = (f.x + .09 * Math.sin(t * .23 + f.p) + .03 * Math.sin(t * .9 + f.p * 2)) * W;
       const y = (f.y + .08 * Math.sin(t * .31 + f.p * 3) + .012 * Math.sin(t * 3 + f.p)) * H;
-      g.save(); g.translate(x, y); g.rotate(Math.sin(t + f.p) * .4); g.fillStyle = f.c; g.shadowColor = f.c; g.shadowBlur = 10;
+      g.save(); g.translate(x, y); g.rotate(Math.sin(t + f.p) * .4); g.scale(1.3 * z, 1.3 * z); g.fillStyle = f.c; g.shadowColor = f.c; g.shadowBlur = 10 * z;
       const flap = .25 + .75 * Math.abs(Math.sin(t * 9 + f.p));
       for (const side of [-1, 1]) {
         g.beginPath();
@@ -80,9 +85,9 @@ function draw(ms) {
       g.fillStyle = '#4a1542'; g.fillRect(-1, -f.size * .6, 2, f.size * 1.2); g.restore();
     }
   }
-  g.font = '22px serif'; g.fillStyle = '#e0337f';
+  g.font = `${22 * z}px serif`; g.fillStyle = '#e0337f';
   hearts = hearts.filter(h => (h.life -= dt) > 0);
-  for (const h of hearts) { h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 120 * dt; g.globalAlpha = h.life; g.fillText('♥', h.x, h.y); }
+  for (const h of hearts) { h.x += h.vx * z * dt; h.y += h.vy * z * dt; h.vy += 120 * dt; g.globalAlpha = h.life; g.fillText('♥', h.x, h.y); }
   g.globalAlpha = 1;
   requestAnimationFrame(draw);
 }
