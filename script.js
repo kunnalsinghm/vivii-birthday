@@ -24,7 +24,7 @@ document.querySelectorAll('[data-open]').forEach(b =>
 document.querySelectorAll('dialog').forEach(d => {
   d.querySelector('.x').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
-  d.addEventListener('close', () => d.querySelectorAll('audio').forEach(a => a.pause()));
+  d.addEventListener('close', () => d.querySelectorAll('audio,video').forEach(a => a.pause()));
 });
 
 // Our story opens a pop-up; Countdown returns to the top
@@ -35,8 +35,9 @@ const cv = document.getElementById('fx'), g = cv.getContext('2d');
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
 const dust = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(1, 3), s: rnd(.008, .03), p: rnd(0, 6) }));
-const flies = Array.from({ length: 7 }, (_, i) => ({ x: rnd(.1, .9), y: rnd(.15, .75), p: rnd(0, 6), size: rnd(7, 12), c: ['#ff6fb5', '#ffd1ec', '#c58cff'][i % 3] }));
+const flies = Array.from({ length: 8 }, (_, i) => ({ kind: i % 4, x: rnd(.1, .9), y: rnd(.15, .75), p: rnd(0, 6), size: rnd(7, 12), c: ['#ff6fb5', '#ffd1ec', '#c58cff'][i % 3] }));
 const clouds = [[.1, .17, .006], [.45, .1, .004], [.7, .3, .008], [.9, .52, .005]];
+const wings = [1, 2, 3, 4].map(n => Object.assign(new Image(), { src: `assets/fly${n}.webp` }));
 let hearts = [];
 addEventListener('pointerdown', e => {
   if (e.target.closest('dialog')) return;
@@ -74,15 +75,14 @@ function draw(ms) {
     for (const f of flies) {
       const x = (f.x + .09 * Math.sin(t * .23 + f.p) + .03 * Math.sin(t * .9 + f.p * 2)) * W;
       const y = (f.y + .08 * Math.sin(t * .31 + f.p * 3) + .012 * Math.sin(t * 3 + f.p)) * H;
-      g.save(); g.translate(x, y); g.rotate(Math.sin(t + f.p) * .4); g.scale(1.3 * z, 1.3 * z); g.fillStyle = f.c; g.shadowColor = f.c; g.shadowBlur = 10 * z;
-      const flap = .25 + .75 * Math.abs(Math.sin(t * 9 + f.p));
-      for (const side of [-1, 1]) {
-        g.beginPath();
-        g.ellipse(side * f.size * .6 * flap, -f.size * .3, f.size * .65 * flap, f.size * .55, side * .5, 0, 7);
-        g.ellipse(side * f.size * .4 * flap, f.size * .35, f.size * .42 * flap, f.size * .38, -side * .5, 0, 7);
-        g.fill();
+      const img = wings[f.kind];
+      if (img.complete && img.naturalWidth) {
+        const size = f.size * 5.5 * z, ratio = img.naturalHeight / img.naturalWidth;
+        g.save(); g.translate(x, y); g.rotate(Math.sin(t + f.p) * .3);
+        g.scale(.35 + .65 * Math.abs(Math.sin(t * 8 + f.p)), 1); // wing flap
+        g.drawImage(img, -size / 2, -size * ratio / 2, size, size * ratio);
+        g.restore();
       }
-      g.fillStyle = '#4a1542'; g.fillRect(-1, -f.size * .6, 2, f.size * 1.2); g.restore();
     }
   }
   g.font = `${22 * z}px serif`; g.fillStyle = '#e0337f';
@@ -92,3 +92,10 @@ function draw(ms) {
   requestAnimationFrame(draw);
 }
 requestAnimationFrame(draw);
+
+// tap a gallery photo to see it large
+document.querySelectorAll('.gallery img').forEach(i => i.addEventListener('click', () => {
+  const v = document.getElementById('viewer');
+  v.querySelector('img').src = i.src;
+  v.showModal();
+}));
