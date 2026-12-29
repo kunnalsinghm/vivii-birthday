@@ -44,3 +44,32 @@ dialog p{margin-bottom:12px}dialog img,audio{max-width:100%;border-radius:10px}
  section{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* desktop: the mockup is the page; real elements sit on top of it */
+@media(min-width:901px){
+ body{position:relative;container-type:inline-size;aspect-ratio:1672/941;min-height:0;background:url(assets/full.jpg) center/100% 100%}
+ nav,.links,header,.timer,.timer div,.cta,section{display:contents}
+ .timer div{font-size:0}
+ .art,.eyebrow,h1,header>p:not(.date),footer{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden}
+ .brand,.links a,.links button,.pill,.main,.text,.card{position:absolute;margin:0;padding:0;border:0;border-radius:2cqw;background:none;font-size:0;overflow:hidden}
+ .card:hover{translate:none;box-shadow:0 0 0 3px #fff}
+ .brand *,.card *{visibility:hidden}
+ .timer strong,header>.date{position:absolute;display:flex;align-items:center;justify-content:center;margin:0;padding:0}
+ .timer strong{font-size:2.7cqw;line-height:1}
+ header>.date{background:none;font-size:.7cqw;white-space:nowrap}
+ .brand{left:3.89%;top:2.34%;width:22.43%;height:4.46%}
+ .links a[href="#top"]{left:42.70%;top:2.66%;width:9.33%;height:3.72%}
+ .links a[href="#story"]{left:54.13%;top:2.66%;width:8.97%;height:3.72%}
+ .links button{left:65.19%;top:2.66%;width:8.37%;height:3.72%}
+ .pill{left:84.69%;top:2.44%;width:12.74%;height:4.25%}
+ .timer div:nth-child(1) strong{left:6.04%;top:46.33%;width:6.58%;height:4.89%}
+ .timer div:nth-child(2) strong{left:16.51%;top:46.33%;width:6.58%;height:4.89%}
+ .timer div:nth-child(3) strong{left:26.79%;top:46.33%;width:6.58%;height:4.89%}
+ .timer div:nth-child(4) strong{left:37.20%;top:46.33%;width:6.58%;height:4.89%}
+ header>.date{left:20.75%;top:57.07%;width:9.87%;height:2.13%}
+ .main{left:12.02%;top:61.53%;width:15.85%;height:5.63%}
+ .text{left:29.78%;top:62.70%;width:10.77%;height:3.72%}
+ .card:nth-child(1){left:4.49%;top:72.69%;width:30.02%;height:15.41%}
+ .card:nth-child(2){left:35.83%;top:72.69%;width:30.02%;height:15.41%}
+ .card:nth-child(3){left:65.61%;top:72.69%;width:30.02%;height:15.41%}
+}

@@ -13,6 +13,7 @@ function tick() {
   const unlocked = today || location.search === '?preview';
   document.getElementById('locked').hidden = unlocked;
   document.getElementById('open').hidden = !unlocked;
+  if (today) document.querySelector('.date').textContent = 'Happy birthday, Viviii ♡';
   if (today) document.getElementById('title').innerHTML = 'Happy birthday,<br><em>Viviii</em> ♡';
 }
 tick();
