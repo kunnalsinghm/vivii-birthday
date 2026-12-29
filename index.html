@@ -1,118 +1,41 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Countdown to Viviii's Special Day</title>
-<meta name="description" content="A private countdown to a birthday that matters.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A world just for you, Viviii</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,144,700;1,144,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <div class="bg-decor" aria-hidden="true">
-    <span class="petal petal-1">♡</span>
-    <span class="petal petal-2">✦</span>
-    <span class="petal petal-3">♡</span>
-    <span class="petal petal-4">✦</span>
-    <span class="petal petal-5">♡</span>
-  </div>
-
-  <main class="page">
-
-    <header class="hero">
-      <p class="hero__mark" aria-hidden="true">✦</p>
-      <h1 class="hero__title">
-        Counting down to
-        <span class="hero__name">Viviii's</span>
-        special day <span aria-hidden="true">🎂</span>
-      </h1>
-      <p class="hero__subtitle">A special day, a special you, and a lifetime of us <span aria-hidden="true">♡</span></p>
-    </header>
-
-    <section class="countdown" aria-label="Countdown to the special day">
-      <div class="countdown__card">
-        <span class="countdown__value" id="cd-days">00</span>
-        <span class="countdown__label">Days</span>
-      </div>
-      <div class="countdown__card">
-        <span class="countdown__value" id="cd-hours">00</span>
-        <span class="countdown__label">Hours</span>
-      </div>
-      <div class="countdown__card">
-        <span class="countdown__value" id="cd-minutes">00</span>
-        <span class="countdown__label">Minutes</span>
-      </div>
-      <div class="countdown__card">
-        <span class="countdown__value" id="cd-seconds">00</span>
-        <span class="countdown__label">Seconds</span>
-      </div>
-    </section>
-
-    <section class="teaser" id="teaser">
-      <p class="teaser__line1">A special celebration awaits you, my love <span aria-hidden="true">✦</span></p>
-      <p class="teaser__line2">Something magical is about to unfold... <span aria-hidden="true">♡</span></p>
-    </section>
-
-    <nav class="actions" aria-label="Surprises">
-      <button class="action-btn" id="btn-message" type="button" aria-haspopup="dialog">
-        <span class="action-btn__icon" aria-hidden="true">💌</span>
-        <span>Message</span>
-      </button>
-      <button class="action-btn" id="btn-photo" type="button" aria-haspopup="dialog">
-        <span class="action-btn__icon" aria-hidden="true">📷</span>
-        <span>Our Pic</span>
-      </button>
-      <button class="action-btn" id="btn-song" type="button" aria-pressed="false">
-        <span class="action-btn__icon" id="song-icon" aria-hidden="true">🎵</span>
-        <span id="song-label">Our Song</span>
-      </button>
-    </nav>
-
-    <footer class="page-footer">
-      <p>made with <span aria-hidden="true">♡</span> for you vivi by your muku</p>
-    </footer>
-
-  </main>
-
-  <!-- Message Modal -->
-  <div class="modal-overlay" id="modal-message" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="message-title">
-      <button class="modal__close" type="button" data-close-modal aria-label="Close message">&times;</button>
-      <p class="modal__eyebrow">for you</p>
-      <h2 class="modal__title" id="message-title">Happy Birthday, Viviii <span aria-hidden="true">♡</span></h2>
-      <div class="modal__body" id="message-body">
-  <p>Heyy Vivi, advance happy birthdayyy ❤️🥹</p>
+<nav>
+  <span class="brand">♥ <small>A world just for you ♡</small></span>
+  <span class="links"><a href="#top">⌂ Countdown</a><a href="#story">▣ Our story</a><button data-open="memories">★ Memories</button></span>
+  <button class="pill" data-open="surprise">🎁 A little surprise ›</button>
+</nav>
+<header id="top">
+  <div class="art" role="img" aria-label="Two block characters watching the sunset together"></div>
+  <p class="eyebrow">Player two, forever ♥</p>
+  <h1 id="title">The world is better<br>with <em>you</em> in it. ♡</h1>
+  <p>A little countdown to the day our favourite person arrived. ♡</p>
+  <div class="timer"><div><strong id="d">0</strong>Days</div><div><strong id="h">0</strong>Hours</div><div><strong id="m">0</strong>Minutes</div><div><strong id="s">0</strong>Seconds</div></div>
+  <p class="date">✦ Your day • 13 March</p>
+  <div class="cta"><button class="main" data-open="letter">✉ Open your letter ›</button><button class="text" data-open="memories">Explore our memories ›</button></div>
+</header>
+<section id="story">
+<button class="card" data-open="little"><img src="assets/gift.jpg" alt=""><span><b>The little things</b>It’s the little things that mean the most.</span><i>→</i></button>
+<button class="card" data-open="memories"><img src="assets/bridge.jpg" alt=""><span><b>Our adventures</b>All the memories, one amazing journey.</span><i>→</i></button>
+<button class="card" data-open="surprise"><img src="assets/chest.jpg" alt=""><span><b>One big surprise</b>A special surprise just for you.</span><i>→</i></button>
+</section>
+<footer>Made with all my heart ♡ your favourite player</footer>
+<dialog id="letter" aria-label="Happy Birthday, Viviii ♡"><button class="x" aria-label="Close">×</button><h2>Happy Birthday, Viviii ♡</h2><p>Heyy Vivi, advance happy birthdayyy ❤️🥹</p>
   <p>I know it's not your actual birthday, but it's the day you officially came into this world, so I wanted to wish you in advance. I really, really love you, Vivi, and I want you to know that I'll always be here for you.</p>
   <p>Out of 1.5 billion people in this country, somehow we met. I don't think that was random... I genuinely believe it was destiny. And I'll always be grateful that it brought you into my life. ❤️</p>
   <p>I want to celebrate every single day, every single second with you, because with you, even the smallest things feel worth celebrating. I just want to keep making little memories with you and cherish every moment we get together. 🫶🏻</p>
-  <p>Advance happy birthday, my Vivi. I'm so grateful for you. ❤️</p>
-</div>
-      <p class="modal__signature">— always yours</p>
-    </div>
-  </div>
-
-  <!-- Photo Modal -->
-  <div class="modal-overlay" id="modal-photo" hidden>
-    <div class="modal modal--photo" role="dialog" aria-modal="true" aria-labelledby="photo-title">
-      <button class="modal__close" type="button" data-close-modal aria-label="Close photo">&times;</button>
-      <p class="modal__eyebrow">our pic</p>
-      <h2 class="modal__title" id="photo-title">One of my favorites</h2>
-      <div class="modal__photo-frame">
-        <img src="assets/photo.jpg" alt="A favorite photo of us" id="our-photo">
-      </div>
-    </div>
-  </div>
-
-  <audio id="our-song" src="assets/song.mp3" preload="none" loop></audio>
-
-  <script src="script.js"></script>
+  <p>Advance happy birthday, my Vivi. I'm so grateful for you. ❤️</p></dialog>
+<dialog id="memories" aria-label="Us ♡"><button class="x" aria-label="Close">×</button><h2>Us ♡</h2><img src="assets/photo.jpg" alt="A favourite photo of us"></dialog>
+<dialog id="little" aria-label="The little things"><button class="x" aria-label="Close">×</button><h2>The little things</h2><p>Your smile.</p><p>The way you say my name.</p><p>Every ordinary day that feels special with you.</p></dialog>
+<dialog id="surprise" aria-label="One big surprise"><button class="x" aria-label="Close">×</button><h2>One big surprise</h2><p id="locked">This chest opens on 13 March. No peeking ♡</p><div id="open" hidden><p>Happy birthday, my love! Press play, this one is for you.</p><audio controls loop preload="none" src="assets/song.mp3"></audio></div></dialog>
+<script src="script.js"></script>
 </body>
 </html>
-
-
-
-
-
