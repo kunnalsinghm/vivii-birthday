@@ -47,7 +47,7 @@ dialog p{margin-bottom:12px}dialog img,audio{max-width:100%;border-radius:10px}
 
 /* desktop: the mockup is the page; real elements sit on top of it */
 @media(min-width:901px){
- body{position:relative;container-type:inline-size;aspect-ratio:1672/941;min-height:0;background:url(assets/full.jpg) center/100% 100%}
+ body{position:relative;container-type:inline-size;aspect-ratio:1672/941;min-height:0;background:url(assets/bg.jpg) center/100% 100%}
  nav,.links,header,.timer,.timer div,.cta,section{display:contents}
  .timer div{font-size:0}
  .art,.eyebrow,h1,header>p:not(.date),footer{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden}
@@ -73,3 +73,17 @@ dialog p{margin-bottom:12px}dialog img,audio{max-width:100%;border-radius:10px}
  .card:nth-child(2){left:35.83%;top:72.69%;width:30.02%;height:15.41%}
  .card:nth-child(3){left:65.61%;top:72.69%;width:30.02%;height:15.41%}
 }
+
+/* fit one screen, floating island, effects */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+@media(min-width:901px){
+ html{background:#d9a7cf}
+ html::before{content:"";position:fixed;inset:-30px;background:url(assets/bg.jpg) center/cover;filter:blur(18px);z-index:-1}
+ body{width:min(100%,177.68vh);margin:0 auto}
+ body::before{content:"";position:absolute;inset:0;background:url(assets/island.webp) center/100% 100%;animation:float 6s ease-in-out infinite;pointer-events:none}
+ header>.date{font-size:.62cqw;letter-spacing:.14em}
+ .gift{position:absolute;left:81.5%;top:44%;width:7%;height:10%;background:none;border:0;cursor:pointer;z-index:2}
+}
+@media(max-width:900px){.gift{display:none}}
+@keyframes float{50%{translate:0 -.5%}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}

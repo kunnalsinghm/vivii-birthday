@@ -26,3 +26,64 @@ document.querySelectorAll('dialog').forEach(d => {
   d.addEventListener('click', e => { if (e.target === d) d.close(); });
   d.addEventListener('close', () => d.querySelectorAll('audio').forEach(a => a.pause()));
 });
+
+// Our story opens a pop-up; Countdown returns to the top
+document.querySelector('a[href="#story"]').addEventListener('click', e => { e.preventDefault(); document.getElementById('story-box').showModal(); });
+
+// butterflies, glowing dust, block clouds, click hearts
+const cv = document.getElementById('fx'), g = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+const dust = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: rnd(1, 3), s: rnd(.008, .03), p: rnd(0, 6) }));
+const flies = Array.from({ length: 7 }, (_, i) => ({ x: rnd(.1, .9), y: rnd(.15, .75), p: rnd(0, 6), size: rnd(7, 12), c: ['#ff6fb5', '#ffd1ec', '#c58cff'][i % 3] }));
+const clouds = [[.1, .17, .006], [.45, .1, .004], [.7, .3, .008], [.9, .52, .005]];
+let hearts = [];
+addEventListener('pointerdown', e => {
+  if (e.target.closest('dialog')) return;
+  for (let i = 0; i < 12; i++) hearts.push({ x: e.clientX, y: e.clientY, vx: rnd(-90, 90), vy: rnd(-160, -30), life: 1 });
+});
+function glow(x, y, r, a) {
+  const f = g.createRadialGradient(x, y, 0, x, y, r);
+  f.addColorStop(0, `rgba(255,225,240,${a})`); f.addColorStop(1, 'rgba(255,160,210,0)');
+  g.fillStyle = f; g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+let last = 0;
+function draw(ms) {
+  const t = ms / 1000, dt = Math.min(t - last, .05); last = t;
+  const W = innerWidth, H = innerHeight, d = devicePixelRatio || 1;
+  if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = W * d; cv.height = H * d; }
+  g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H);
+  if (!still) {
+    const b = document.body.getBoundingClientRect(), k = b.width / 1672;
+    if (W > 900) { // glow on the big heart, sun and lantern
+      glow(b.left + 1195 * k, b.top + 185 * k, 130 * k, .22 + .15 * Math.sin(t * 2));
+      glow(b.left + 1022 * k, b.top + 342 * k, 90 * k, .2 + .08 * Math.sin(t * 1.3));
+      glow(b.left + 1482 * k, b.top + 492 * k, 55 * k, .3 + .1 * Math.sin(t * 7) * Math.sin(t * 3));
+    }
+    g.fillStyle = 'rgba(255,240,250,.35)';
+    for (const [x, y, s] of clouds) {
+      const cx = ((x + t * s) % 1.2 - .1) * W, cy = y * H, u = Math.max(8, W / 130);
+      for (const [i, j, w] of [[1, 0, 3], [0, 1, 6], [2, 2, 3]]) g.fillRect(cx + i * u, cy + j * u, w * u, u);
+    }
+    for (const p of dust) glow(((p.x + Math.sin(t * .4 + p.p) * .015) % 1) * W, ((p.y - t * p.s) % 1 + 1) % 1 * H, p.r * 4, .5 + .4 * Math.sin(t * 2 + p.p));
+    for (const f of flies) {
+      const x = (f.x + .09 * Math.sin(t * .23 + f.p) + .03 * Math.sin(t * .9 + f.p * 2)) * W;
+      const y = (f.y + .08 * Math.sin(t * .31 + f.p * 3) + .012 * Math.sin(t * 3 + f.p)) * H;
+      g.save(); g.translate(x, y); g.rotate(Math.sin(t + f.p) * .4); g.fillStyle = f.c; g.shadowColor = f.c; g.shadowBlur = 10;
+      const flap = .25 + .75 * Math.abs(Math.sin(t * 9 + f.p));
+      for (const side of [-1, 1]) {
+        g.beginPath();
+        g.ellipse(side * f.size * .6 * flap, -f.size * .3, f.size * .65 * flap, f.size * .55, side * .5, 0, 7);
+        g.ellipse(side * f.size * .4 * flap, f.size * .35, f.size * .42 * flap, f.size * .38, -side * .5, 0, 7);
+        g.fill();
+      }
+      g.fillStyle = '#4a1542'; g.fillRect(-1, -f.size * .6, 2, f.size * 1.2); g.restore();
+    }
+  }
+  g.font = '22px serif'; g.fillStyle = '#e0337f';
+  hearts = hearts.filter(h => (h.life -= dt) > 0);
+  for (const h of hearts) { h.x += h.vx * dt; h.y += h.vy * dt; h.vy += 120 * dt; g.globalAlpha = h.life; g.fillText('♥', h.x, h.y); }
+  g.globalAlpha = 1;
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);

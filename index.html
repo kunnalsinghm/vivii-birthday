@@ -19,7 +19,7 @@
   <h1 id="title">The world is better<br>with <em>you</em> in it. ♡</h1>
   <p>A little countdown to the day our favourite person arrived. ♡</p>
   <div class="timer"><div><strong id="d">0</strong>Days</div><div><strong id="h">0</strong>Hours</div><div><strong id="m">0</strong>Minutes</div><div><strong id="s">0</strong>Seconds</div></div>
-  <p class="date">✦ Your day • 13 March</p>
+  <p class="date">Your day • 13 March</p>
   <div class="cta"><button class="main" data-open="letter">✉ Open your letter ›</button><button class="text" data-open="memories">Explore our memories ›</button></div>
 </header>
 <section id="story">
@@ -36,6 +36,9 @@
 <dialog id="memories" aria-label="Us ♡"><button class="x" aria-label="Close">×</button><h2>Us ♡</h2><img src="assets/photo.jpg" alt="A favourite photo of us"></dialog>
 <dialog id="little" aria-label="The little things"><button class="x" aria-label="Close">×</button><h2>The little things</h2><p>Your smile.</p><p>The way you say my name.</p><p>Every ordinary day that feels special with you.</p></dialog>
 <dialog id="surprise" aria-label="One big surprise"><button class="x" aria-label="Close">×</button><h2>One big surprise</h2><p id="locked">This chest opens on 13 March. No peeking ♡</p><div id="open" hidden><p>Happy birthday, my love! Press play, this one is for you.</p><audio controls loop preload="none" src="assets/song.mp3"></audio></div></dialog>
+<button class="gift" data-open="surprise" aria-label="Open the gift"></button>
+<dialog id="story-box" aria-label="Our story"><button class="x" aria-label="Close">×</button><h2>Our story ♡</h2><p>Two players met in one big world.</p><p>Then every adventure got better together.</p><p>And the best part is still being built.</p></dialog>
+<canvas id="fx" aria-hidden="true"></canvas>
 <script src="script.js"></script>
 </body>
 </html>
